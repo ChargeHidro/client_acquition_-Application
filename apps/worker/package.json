@@ -1,0 +1,38 @@
+{
+  "name": "@caa/worker",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "discovery:preview": "node --env-file-if-exists=../../.env src/discovery-preview.ts",
+    "agent:preview": "node --env-file-if-exists=../../.env src/agent-preview.ts",
+    "channels:backfill": "node --env-file-if-exists=../../.env src/channels-backfill.ts",
+    "scores:refresh": "node --env-file-if-exists=../../.env src/scores-refresh.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.129",
+    "@caa/db": "^0.0.0",
+    "@caa/logger": "^0.0.0",
+    "@caa/mcp-openstreetmap": "^0.0.0",
+    "@caa/mcp-search": "^0.0.0",
+    "@caa/mcp-web-reader": "^0.0.0",
+    "@caa/queue": "^0.0.0",
+    "@caa/secrets": "^0.0.0",
+    "@caa/shared": "^0.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ai": "^7.0.186",
+    "bullmq": "^6.7.10",
+    "ioredis": "^6.1.0",
+    "kysely": "^0.29.9",
+    "tldts": "^7.6.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "vitest": "^5.1.2"
+  }
+}

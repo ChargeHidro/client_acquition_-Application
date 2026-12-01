@@ -1,0 +1,43 @@
+{
+  "name": "client-acquisition-agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "mcp-servers/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --names server,worker,web --prefix-colors blue,green,magenta \"npm:dev:server\" \"npm:dev:worker\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w @caa/server",
+    "dev:worker": "npm run dev -w @caa/worker",
+    "dev:web": "npm run dev -w @caa/web",
+    "dev:demo": "npm run dev:demo -w @caa/web",
+    "db:migrate": "npm run migrate -w @caa/db",
+    "secrets:generate-key": "npm run generate-key --silent -w @caa/secrets",
+    "discovery:preview": "npm run discovery:preview --silent -w @caa/worker --",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "agent:preview": "npm run agent:preview --silent -w @caa/worker --",
+    "channels:backfill": "npm run channels:backfill --silent -w @caa/worker --",
+    "scores:refresh": "npm run scores:refresh --silent -w @caa/worker --"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
